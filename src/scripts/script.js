@@ -9,7 +9,7 @@
     humidity: $("humidity"),
     wind: $("wind"),
     rain: $("rain-chance"),
-    pressure: $("pressure"),
+    airQuality: $("air-quality"),
     uv: $("uv-index"),
     uvLevel: $("uv-level"),
     uvMeter: $("uv-meter"),
@@ -37,8 +37,8 @@
     panelUvStatus: $("panel-uv-status"),
     panelWind: $("panel-wind"),
     panelWindStatus: $("panel-wind-status"),
-    panelPressure: $("panel-pressure"),
-    panelPressureStatus: $("panel-pressure-status"),
+    panelAirQuality: $("panel-air-quality"),
+    panelAirQualityStatus: $("panel-air-quality-status"),
     panelRain: $("panel-rain"),
     panelRainStatus: $("panel-rain-status"),
   };
@@ -59,6 +59,16 @@
     if (uv <= 7) return "Alto";
     if (uv <= 10) return "Muito Alto";
     return "Extremo";
+  };
+  const airQualityCategory = (aqi) => {
+    if (aqi == null || aqi === "" || !Number.isFinite(Number(aqi)))
+      return "Indisponível";
+    if (aqi <= 50) return "Boa";
+    if (aqi <= 100) return "Moderada";
+    if (aqi <= 150) return "Ruim para sensíveis";
+    if (aqi <= 200) return "Ruim";
+    if (aqi <= 300) return "Muito ruim";
+    return "Perigosa";
   };
   const iconFor = (description = "") => {
     const text = description.toLocaleLowerCase("pt-BR");
@@ -261,7 +271,9 @@
       fields.humidity.textContent = `${number(weather.humidity)}%`;
       fields.wind.textContent = `${number(wind)} km/h`;
       fields.rain.textContent = `${number(rain)}%`;
-      fields.pressure.textContent = `${number(weather.pressure)} hPa`;
+      fields.airQuality.textContent = weather.airQuality != null && Number.isFinite(Number(weather.airQuality))
+        ? `${number(weather.airQuality)} · ${airQualityCategory(weather.airQuality)}`
+        : "Indisponível";
     }
 
     fields.panelTemperature.textContent = `${number(weather.temp)}°C`;
@@ -280,8 +292,10 @@
     fields.panelWind.innerHTML = `${number(wind)} <small>km/h</small>`;
     fields.panelWindStatus.textContent =
       wind < 20 ? "Fraco" : wind < 40 ? "Moderado" : "Forte";
-    fields.panelPressure.innerHTML = `${number(weather.pressure)} <small>hPa</small>`;
-    fields.panelPressureStatus.textContent = "Pressão atmosférica";
+    const airQuality = Number(weather.airQuality);
+    const hasAirQuality = weather.airQuality != null && Number.isFinite(airQuality);
+    fields.panelAirQuality.textContent = hasAirQuality ? number(airQuality) : "—";
+    fields.panelAirQualityStatus.textContent = airQualityCategory(weather.airQuality);
     fields.panelRain.textContent = `${number(rain)}%`;
     fields.panelRainStatus.textContent =
       rain >= 70
@@ -289,12 +303,11 @@
         : rain >= 40
           ? "Possível"
           : "Baixa probabilidade";
-    const pressure = Number(weather.pressure) || 0;
     const values = {
       humidity: weather.humidity,
       uv: (uv / 11) * 100,
       wind: Math.min(100, wind * 2),
-      pressure: ((pressure - 900) / 200) * 100,
+      "air-quality": hasAirQuality ? (Math.min(airQuality, 500) / 500) * 100 : 0,
       rain,
     };
     for (const [metric, value] of Object.entries(values)) {
@@ -441,7 +454,7 @@
           humidity: current.rh,
           windKmh: Number(current.wind_spd) * 3.6,
           rainChance: forecastPayload.data?.[0]?.pop ?? 0,
-          pressure: current.pres,
+          airQuality: current.aqi,
           uv: current.uv,
           observedAt: current.ts
             ? new Date(current.ts * 1000).toISOString()

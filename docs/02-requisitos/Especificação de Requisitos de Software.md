@@ -65,7 +65,7 @@ O visitante pode consultar o clima atual de Manaus, as curiosidades da Amazônia
 
 **4\. Modelo de Dados (lógico)**
 
-O Tambaclima não tem banco de dados. No deploy, a função serverless `/api/weather` serve de proxy. O cliente mantém cache por aba em `sessionStorage` e usa `src/data/mockedData.json` como demonstração em falhas. `WeatherSnapshot` contém localidade, instante da observação, temperatura, sensação térmica, umidade, vento, pressão, UV, chance de chuva e descrição. Dados demonstrativos são identificados como não atuais.
+O Tambaclima não tem banco de dados. No deploy, a função serverless `/api/weather` serve de proxy. O cliente mantém cache por aba em `sessionStorage` e usa `src/data/mockedData.json` como demonstração em falhas. `WeatherSnapshot` contém localidade, instante da observação, temperatura, sensação térmica, umidade, vento, qualidade do ar (AQI), UV, chance de chuva e descrição. Dados demonstrativos são identificados como não atuais.
 
 **5\. Regras de Validação**
 
@@ -82,7 +82,7 @@ O Tambaclima não tem banco de dados. No deploy, a função serverless `/api/wea
 | RI-01 | NavBar (Barra de Navegação)                   | Cabeçalho fixo ou superior contendo a marca/logo **Tambaclima** e links de navegação ancorados para rolagem rápida até cada seção da página (*Home*, *Amazônia*, *Detalhes*).                                                             |
 | RI-02 | Hero Section (Clima Principal \- Manaus)        | Seção de impacto inicial destacando os dados essenciais e em tempo real de Manaus (cidade padrão): temperatura atual em destaque, ícone da condição do tempo, sensação térmica e resumo rápido.                                                      |
 | RI-03 | Seção Amazônia                               | Painel visual e educativo dedicado a informações e curiosidades sobre a região amazônica (ex: rios voadores, umidade da floresta, regime de chuvas e importância ecológica).                                                                             |
-| RI-04 | Seção de Clima Detalhado e Seletor de Cidades | Painel com métricas aprofundadas (umidade relativa, índice UV, velocidade do vento, pressão e chance de chuva) integrado a um **campo de busca/seleção de cidades**, permitindo alterar a localidade para consultar outras capitais ou municípios. |
+| RI-04 | Seção de Clima Detalhado e Seletor de Cidades | Painel com métricas aprofundadas (umidade relativa, índice UV, velocidade do vento, qualidade do ar (AQI) e chance de chuva) integrado a um **campo de busca/seleção de cidades**, permitindo alterar a localidade para consultar outras capitais ou municípios. |
 | RI-05 | Layout Responsivo (Mobile-First)                | Adaptação fluida da ordem das 4 seções para dispositivos móveis, tablets e desktops utilizando CSS puro (Flexbox/Grid).                                                                                                                                   |
 
 **7\. Requisitos de API REST**

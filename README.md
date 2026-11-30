@@ -14,7 +14,7 @@ Ao abrir a página, o Tambaclima mostra primeiro, quando disponível, o clima de
 
 ## Funcionalidades
 
-- Condições atuais: temperatura, sensação térmica, umidade, vento, pressão e índice UV.
+- Condições atuais: temperatura, sensação térmica, umidade, vento, índice UV e qualidade do ar (AQI).
 - Chance de chuva obtida pela previsão diária da Weatherbit.
 - Alertas visuais para UV elevado e alta chance de chuva.
 - Busca de capitais brasileiras e painel climático detalhado.

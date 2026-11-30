@@ -104,7 +104,7 @@ components:
         rh: { type: number, description: Umidade relativa percentual }
         uv: { type: number, description: Índice UV }
         wind_spd: { type: number, description: Velocidade do vento em m/s }
-        pres: { type: number, description: Pressão atmosférica em hPa }
+        aqi: { type: integer, description: Índice de qualidade do ar (AQI) }
         ts: { type: integer, description: Instante da observação em Unix epoch }
         weather:
           type: object

@@ -128,7 +128,7 @@ export default {
           humidity: current.rh,
           windKmh: Number(current.wind_spd) * 3.6,
           rainChance: forecastPayload.data?.[0]?.pop ?? 0,
-          pressure: current.pres,
+          airQuality: current.aqi,
           uv: current.uv,
           observedAt: current.ts
             ? new Date(current.ts * 1000).toISOString()

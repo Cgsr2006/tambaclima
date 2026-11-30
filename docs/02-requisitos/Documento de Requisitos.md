@@ -44,7 +44,7 @@ Especificar os requisitos funcionais (RF), requisitos não funcionais (RNF) e re
 
 **3\. Visão Geral do Sistema**
 
-O **Tambaclima** é uma landing page web para consulta educativa do clima de Manaus e da Amazônia. O site apresenta condições atuais (temperatura, sensação térmica, umidade, vento, pressão e UV), chance de chuva calculada a partir da previsão diária e painel pesquisável para as 27 capitais brasileiras. A aplicação usa **HTML5, CSS3 e JavaScript** sem framework cliente, além da função serverless `api/weather.mjs` no deploy Vercel. Não há TypeScript, banco de dados ou autenticação no repositório. O fallback JSON contém dados demonstrativos, não condições atuais.
+O **Tambaclima** é uma landing page web para consulta educativa do clima de Manaus e da Amazônia. O site apresenta condições atuais (temperatura, sensação térmica, umidade, vento, qualidade do ar (AQI) e UV), chance de chuva calculada a partir da previsão diária e painel pesquisável para as 27 capitais brasileiras. A aplicação usa **HTML5, CSS3 e JavaScript** sem framework cliente, além da função serverless `api/weather.mjs` no deploy Vercel. Não há TypeScript, banco de dados ou autenticação no repositório. O fallback JSON contém dados demonstrativos, não condições atuais.
 
 **4\. Requisitos Funcionais (RF)**
 
@@ -58,7 +58,7 @@ O **Tambaclima** é uma landing page web para consulta educativa do clima de Man
 | RF-06 | **Panorama das Capitais (Escopo Opcional):** O sistema deve permitir visualizar o resumo do clima nas principais capitais do Brasil.                                                                                 |   Baixa   | RF-01      |
 | RF-07 | **Atualização Manual/Automática:** O sistema deve oferecer ao usuário uma opção para recarregar/atualizar os dados do clima instantaneamente.                                                                  |   Média   | RF-01      |
 
-Observação de escopo RF-01: temperatura, sensação térmica, umidade, UV, vento e pressão vêm do endpoint Current. A chance de chuva exibida vem de `pop` no endpoint Forecast Daily para o primeiro dia. RF-02 descreve previsão detalhada dos dias subsequentes e permanece parcialmente atendido: a implementação atual não exibe uma sequência de dias.
+Observação de escopo RF-01: temperatura, sensação térmica, umidade, UV, vento e AQI vêm do endpoint Current. A chance de chuva exibida vem de `pop` no endpoint Forecast Daily para o primeiro dia. RF-02 descreve previsão detalhada dos dias subsequentes e permanece parcialmente atendido: a implementação atual não exibe uma sequência de dias.
 
 **5\. Requisitos Não Funcionais (RNF)**
 
